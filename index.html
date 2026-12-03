@@ -9,7 +9,7 @@
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a href="#apa">Apa itu hoaks olahraga</a><a href="#contoh">Contoh</a><a href="#cek">Cara mengecek</a><a href="#kuis">Kuis</a>
+<a href="#apa">Apa itu hoaks olahraga</a><a href="#contoh">Contoh</a><a href="#cek">Cara mengecek</a><a href="#kuis">Kuis</a><a href="#cek-kabar">Cek kabar</a>
 </div></header>
 
 <main class="wrap">
@@ -73,8 +73,137 @@
 </div>
 </div>
 </section>
+  
+<style>
+  .ck { max-width: 720px; margin: 3rem auto; padding: 0 1rem; font: inherit; color: inherit; }
+  .ck h2 { margin: 0 0 .5rem; }
+  .ck-lead { margin: 0 0 1.25rem; opacity: .8; }
+  .ck-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  .ck-item label {
+    display: flex; gap: .75rem; align-items: flex-start; cursor: pointer;
+    padding: .75rem .9rem; border: 1px solid rgba(128,128,128,.35); border-radius: 10px;
+    transition: background .15s, border-color .15s;
+  }
+  .ck-item input { margin-top: .2rem; width: 1.15rem; height: 1.15rem; accent-color: #d9342b; flex: none; }
+  .ck-item label:has(input:checked) { background: rgba(217,52,43,.1); border-color: #d9342b; }
+  .ck-item input:focus-visible { outline: 3px solid #f5c518; outline-offset: 2px; }
 
-<section id="penutup">
+  .ck-verdict {
+    margin-top: 1.5rem; display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1rem 1.1rem; border-radius: 12px; border: 1px solid rgba(128,128,128,.35);
+  }
+  .ck-card {
+    flex: none; width: 34px; height: 48px; border-radius: 4px; background: rgba(128,128,128,.4);
+    transform: rotate(-6deg); transition: background .2s, transform .25s;
+  }
+  .ck-verdict[data-level="kuning"] .ck-card { background: #f5c518; transform: rotate(4deg); }
+  .ck-verdict[data-level="merah"]  .ck-card { background: #d9342b; transform: rotate(-3deg); }
+  .ck-title { margin: 0 0 .25rem; font-weight: 700; font-size: 1.15rem; }
+  .ck-text { margin: 0; }
+  .ck-tips { margin: .75rem 0 0; padding-left: 1.2rem; }
+  .ck-tips li { margin-bottom: .3rem; }
+  .ck-reset {
+    margin-top: 1rem; font: inherit; cursor: pointer; padding: .55rem 1rem; border-radius: 8px;
+    border: 1px solid currentColor; background: transparent; color: inherit;
+  }
+  .ck-reset:focus-visible { outline: 3px solid #f5c518; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .ck *, .ck { transition: none !important; } }
+</style>
+
+<section class="ck" id="cek-kabar" aria-labelledby="ck-judul">
+  <h2 id="ck-judul">Cek kabar: kartu apa yang pantas?</h2>
+  <p class="ck-lead">Ingat satu kabar yang baru kamu terima. Centang semua yang cocok, lalu lihat keputusan wasitnya.</p>
+
+  <ul class="ck-list" id="ck-list"></ul>
+
+  <div class="ck-verdict" id="ck-verdict" data-level="netral" aria-live="polite">
+    <div class="ck-card" aria-hidden="true"></div>
+    <div>
+      <p class="ck-title" id="ck-title">Belum ada yang dicentang</p>
+      <p class="ck-text" id="ck-text">Mulai dari tanda-tanda yang kamu lihat pada kabar itu.</p>
+      <ul class="ck-tips" id="ck-tips"></ul>
+    </div>
+  </div>
+
+  <button type="button" class="ck-reset" id="ck-reset">Cek kabar lain</button>
+</section>
+
+<script>
+(function () {
+  var FLAGS = [
+    { t: "Tidak ada tautan atau nama media yang bisa dibuka",
+      tip: "Cari kabar yang sama di situs resmi klub, liga, federasi, atau atlet yang bersangkutan." },
+    { t: "Judulnya heboh dan memancing emosi",
+      tip: "Jeda dulu. Kabar yang membuat marah atau panik sering sengaja dibuat agar cepat menyebar." },
+    { t: "Tidak ada tanggal dan lokasi kejadian yang jelas",
+      tip: "Cari asal foto atau video dengan pencarian gambar terbalik. Bisa jadi rekaman lama dari pertandingan lain." },
+    { t: "Hanya satu akun atau satu situs yang membahasnya",
+      tip: "Kabar besar biasanya diberitakan banyak media tepercaya. Bandingkan beberapa sumber." },
+    { t: "Meminta kamu segera menyebarkannya",
+      tip: "Ajakan seperti \"sebarkan sebelum dihapus\" adalah tanda bahaya. Jangan teruskan sebelum terbukti benar." },
+    { t: "Menuduh atau menyerang atlet tanpa dokumen atau pernyataan resmi",
+      tip: "Tuduhan doping atau skandal perlu hasil uji atau pernyataan lembaga resmi, bukan sekadar tangkapan layar." },
+    { t: "Menjanjikan hasil instan atau mengajak membeli produk",
+      tip: "Waspadai klaim cepat tanpa bukti, apalagi yang berujung pada penjualan suplemen atau alat." },
+    { t: "Berisi klaim kesehatan tanpa rujukan ahli",
+      tip: "Tanyakan ke pelatih bersertifikat, tenaga medis, atau lembaga kesehatan resmi." }
+  ];
+
+  var list = document.getElementById("ck-list");
+  var box = document.getElementById("ck-verdict");
+  var title = document.getElementById("ck-title");
+  var text = document.getElementById("ck-text");
+  var tips = document.getElementById("ck-tips");
+  var boxes = [];
+
+  FLAGS.forEach(function (f) {
+    var li = document.createElement("li");
+    li.className = "ck-item";
+    var label = document.createElement("label");
+    var cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.addEventListener("change", update);
+    label.appendChild(cb);
+    label.appendChild(document.createTextNode(f.t));
+    li.appendChild(label);
+    list.appendChild(li);
+    boxes.push(cb);
+  });
+
+  function update() {
+    var picked = [];
+    boxes.forEach(function (cb, i) { if (cb.checked) picked.push(i); });
+    var n = picked.length;
+
+    if (n === 0) {
+      box.dataset.level = "netral";
+      title.textContent = "Belum ada yang dicentang";
+      text.textContent = "Mulai dari tanda-tanda yang kamu lihat pada kabar itu.";
+    } else if (n <= 2) {
+      box.dataset.level = "kuning";
+      title.textContent = "Kartu kuning: waspada";
+      text.textContent = "Ada " + n + " tanda bahaya. Belum tentu hoaks, tetapi jangan dibagikan sebelum kamu mengecek sumbernya.";
+    } else {
+      box.dataset.level = "merah";
+      title.textContent = "Kartu merah: kemungkinan besar hoaks";
+      text.textContent = "Ada " + n + " tanda bahaya. Tahan jarimu, jangan bagikan, dan cek lewat sumber resmi.";
+    }
+
+    tips.innerHTML = "";
+    picked.forEach(function (i) {
+      var li = document.createElement("li");
+      li.textContent = FLAGS[i].tip;
+      tips.appendChild(li);
+    });
+  }
+
+  document.getElementById("ck-reset").addEventListener("click", function () {
+    boxes.forEach(function (cb) { cb.checked = false; });
+    update();
+    boxes[0].focus();
+  });
+})();
+</script><section id="penutup">
 <h2>Jadilah wasit untuk kabar yang kamu bagikan</h2>
 <p class="lead">Satu pesan yang diteruskan tanpa dicek bisa sampai ke ribuan orang. Dengan jeda sebentar dan mengecek sumber, kamu ikut menjaga olahraga tetap sportif, baik di lapangan maupun di layar.</p>
 </section>
