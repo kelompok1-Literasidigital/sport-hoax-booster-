@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sport Hoax Booster</title>
+<style>
+:root{--bg:#f6f8f4;--card:#fff;--ink:#16221a;--mute:#566358;--green:#1f7a3d;--green2:#e3f2e7;--yellow:#f5c400;--red:#c62828;--red2:#fdeaea;--line:#d9e2da;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1712;--card:#18231c;--ink:#eaf2ec;--mute:#a3b3a6;--green:#4ec77a;--green2:#1b3324;--red:#ff7b7b;--red2:#3a1c1c;--line:#2b3b30;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom,0)}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top,0px))}
+nav a{white-space:nowrap;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px}
+nav a:hover{background:var(--green2)}
+main{max-width:860px;margin:0 auto;padding:0 18px}
+section{padding:44px 0 8px}
+h1{font-size:clamp(34px,8vw,56px);line-height:1.1;margin:10px 0 14px}
+h2{font-size:clamp(24px,5vw,32px);margin:0 0 12px}
+.hero{padding:48px 0 24px}
+.tag{display:inline-block;background:var(--yellow);color:#2a2200;font-weight:800;font-size:12px;letter-spacing:.08em;padding:5px 10px;border-radius:4px}
+.btn{display:inline-block;background:var(--green);color:#fff;border:0;font:inherit;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none;cursor:pointer}
+.btn.alt{background:var(--green2);color:var(--green)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.flag{display:block;margin-top:10px;font-size:14px;font-weight:700;color:var(--red)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 62px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps b{display:block}
+.steps span{color:var(--mute);font-size:15px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:8px;cursor:pointer;font-size:16px}
+.chk input{width:20px;height:20px;margin-top:3px;accent-color:var(--green)}
+.meter{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:16px 0 8px}
+.meter i{display:block;height:100%;width:0;background:var(--green);transition:width .3s,background .3s}
+#verdict{font-weight:700}
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.q-meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;font-weight:600}
+.q-text{font-size:19px;font-weight:600;margin:12px 0 16px}
+.ans{display:flex;gap:10px}
+.ans button{flex:1;font:inherit;font-weight:800;padding:13px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ans button:hover:not(:disabled){border-color:var(--green)}
+.ans button:disabled{cursor:default}
+.ans .ok{background:var(--green2);border-color:var(--green)}
+.ans .no{background:var(--red2);border-color:var(--red)}
+#fb{margin:14px 0 0;min-height:56px;font-size:16px}
+.tools a{color:var(--green);font-weight:700}
+.tools li{margin-bottom:8px}
+footer{max-width:860px;margin:50px auto 0;padding:24px 18px 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.end{background:var(--green);color:#fff;border-radius:18px;padding:26px;margin-top:44px}
+.end h2{margin-top:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .end{color:#07140b}:root:not([data-theme="light"]) .btn{color:#07140b}}
+</style>
+</head>
+<body>
+<nav>
+<a href="#apa">Apa itu hoaks</a><a href="#contoh">Contoh</a><a href="#detektor">Detektor</a><a href="#cek">Cara mengecek</a><a href="#kuis">Kuis</a>
+</nav>
+<main>
+<header class="hero">
+<span class="tag">KABAR INI SEDANG DICEK</span>
+<h1>Sport Hoax Booster</h1>
+<p>Di lapangan, wasit memeriksa tayangan ulang sebelum memutuskan. Di media sosial, kita juga perlu begitu: periksa dulu sebelum percaya dan sebelum membagikan.</p>
+<p><a class="btn" href="#kuis">Uji dirimu lewat kuis</a> <a class="btn alt" href="#detektor">Coba detektor hoaks</a></p>
+</header>
+
+<section id="apa">
+<h2>Apa itu hoaks olahraga?</h2>
+<p>Hoaks olahraga adalah informasi palsu atau menyesatkan seputar pertandingan, atlet, latihan, dan kesehatan tubuh. Bentuknya bisa kabar cedera yang dikarang, transfer pemain yang tidak pernah terjadi, atau mitos latihan yang dibuat seolah-olah ilmiah.</p>
+<p>Dampaknya nyata. Penggemar bisa saling serang, atlet dirugikan namanya, dan orang yang mengikuti saran palsu bisa salah berlatih atau salah mengonsumsi sesuatu.</p>
+</section>
+
+<section id="contoh">
+<h2>Wajah hoaks yang sering muncul</h2>
+<div class="grid">
+<div class="card"><h3>Kabar transfer dan cedera palsu</h3><p>Tangkapan layar “berita” tanpa tautan, tanpa nama media, dan tanpa pengumuman dari klub.</p><span class="flag">Ciri: heboh, tapi tidak ada sumber yang bisa dibuka.</span></div>
+<div class="card"><h3>Video lama diklaim baru</h3><p>Rekaman insiden atau rusuh dari pertandingan lain, tahun lain, bahkan negara lain, diberi keterangan seolah baru terjadi.</p><span class="flag">Ciri: tidak ada tanggal dan lokasi yang jelas.</span></div>
+<div class="card"><h3>Mitos latihan dan diet</h3><p>“Gerakan ini membakar lemak perut saja” atau “minum ini otot langsung terbentuk”.</p><span class="flag">Ciri: janji hasil cepat tanpa bukti, sering disertai ajakan membeli produk.</span></div>
+<div class="card"><h3>Klaim doping dan skandal</h3><p>Tuduhan berat terhadap atlet tanpa dokumen, hasil uji, atau pernyataan lembaga resmi.</p><span class="flag">Ciri: menyerang nama orang, bukan menyajikan bukti.</span></div>
+</div>
+</section>
+
+<section id="detektor">
+<h2>Detektor tanda bahaya</h2>
+<p>Ada kabar olahraga yang baru kamu terima? Centang tanda yang kamu temukan, lalu lihat hasilnya.</p>
+<div id="checks"></div>
+<div class="meter"><i id="bar"></i></div>
+<div id="verdict">Belum ada tanda yang dicentang.</div>
+</section>
+
+<section id="cek">
+<h2>Lima langkah sebelum membagikan</h2>
+<p>Ibarat tayangan ulang wasit, lakukan urutan ini setiap kali menemukan kabar yang mengejutkan.</p>
+<ol class="steps">
+<li><b>Jeda dulu</b><span>Kabar yang memancing emosi sering sengaja dibuat agar cepat disebar.</span></li>
+<li><b>Cari sumber aslinya</b><span>Cek akun atau situs resmi klub, federasi, liga, atau atlet yang bersangkutan.</span></li>
+<li><b>Bandingkan dengan media tepercaya</b><span>Kabar besar biasanya diberitakan banyak media. Kalau hanya satu akun yang membahas, curigai.</span></li>
+<li><b>Periksa tanggal dan konteks</b><span>Cari tahu kapan dan di mana foto atau video itu dibuat, misalnya dengan pencarian gambar terbalik.</span></li>
+<li><b>Untuk klaim kesehatan, tanya yang ahli</b><span>Rujuk ke pelatih bersertifikat, tenaga medis, atau lembaga kesehatan resmi.</span></li>
+</ol>
+<h2 style="margin-top:32px">Alat bantu mengecek</h2>
+<ul class="tools">
+<li><a href="https://turnbackhoax.id" target="_blank" rel="noopener">TurnBackHoax.id</a> – arsip klarifikasi hoaks dari Mafindo.</li>
+<li><a href="https://cekfakta.com" target="_blank" rel="noopener">CekFakta.com</a> – hasil cek fakta gabungan media di Indonesia.</li>
+<li><a href="https://images.google.com" target="_blank" rel="noopener">Google Images</a> – unggah foto untuk pencarian gambar terbalik.</li>
+</ul>
+</section>
+
+<section id="kuis">
+<h2>Kuis: hoaks atau fakta?</h2>
+<p>Baca pernyataan, lalu beri keputusanmu.</p>
+<div class="quiz" id="quiz"></div>
+</section>
+
+<div class="end">
+<h2>Jadilah wasit untuk kabar yang kamu bagikan</h2>
+<p>Satu pesan yang diteruskan tanpa dicek bisa sampai ke ribuan orang. Dengan jeda sebentar dan mengecek sumber, kamu ikut menjaga olahraga tetap sportif, baik di lapangan maupun di layar.</p>
+<p style="margin-bottom:0"><button class="btn" style="background:#fff;color:#14532d" id="share">Bagikan halaman ini</button></p>
+</div>
+</main>
+<footer>Sport Hoax Booster – tugas web mini, Kelompok 1 Literasi Digital.</footer>
+
+<script>
+var signs=["Tidak ada tautan atau sumber yang bisa dibuka","Tidak ada tanggal dan lokasi kejadian","Bahasanya heboh, penuh huruf kapital, atau memerintah “SEBARKAN!”","Menjanjikan hasil instan atau mengajak membeli produk","Menyerang atau menuduh orang tanpa bukti","Hanya satu akun yang membahasnya, media tepercaya diam"];
+var box=document.getElementById("checks");
+signs.forEach(function(t){var l=document.createElement("label");l.className="chk";l.innerHTML='<input type="checkbox"><span></span>';l.querySelector("span").textContent=t;l.querySelector("input").addEventListener("change",calc);box.appendChild(l)});
+function calc(){
+var n=box.querySelectorAll("input:checked").length,bar=document.getElementById("bar"),v=document.getElementById("verdict");
+bar.style.width=(n/signs.length*100)+"%";
+bar.style.background=n>=3?"var(--red)":n>=1?"var(--yellow)":"var(--green)";
+v.textContent=n==0?"Belum ada tanda yang dicentang.":n<3?n+" tanda bahaya. Waspada: cek sumber aslinya dulu sebelum membagikan.":n+" tanda bahaya. Kemungkinan besar menyesatkan. Jangan dibagikan sebelum terbukti benar.";
+}
+var Q=[
+["Tangkapan layar berita transfer tanpa tautan dan tanpa nama media pasti benar karena banyak yang membagikan.",false,"Jumlah share bukan bukti. Cari pengumuman resmi dari klub atau liga."],
+["Klub biasanya mengumumkan transfer resmi lewat akun atau situs resminya.",true,"Benar. Sumber resmi adalah tempat pertama untuk memastikan kabar transfer."],
+["Ada gerakan yang membakar lemak di perut saja tanpa memengaruhi bagian tubuh lain.",false,"Mitos. Tubuh tidak bisa memilih bagian mana yang dibakar lemaknya lewat satu gerakan."],
+["Video rusuh suporter yang tersebar bisa saja rekaman lama dari pertandingan lain.",true,"Benar. Video lama sering dipakai ulang dengan keterangan baru."],
+["Suplemen yang menjanjikan otot terbentuk dalam seminggu pasti aman karena banyak dijual.",false,"Janji hasil instan adalah tanda bahaya. Konsultasikan ke tenaga kesehatan sebelum mengonsumsinya."],
+["Tuduhan doping sebaiknya dipercaya setelah ada hasil uji atau pernyataan lembaga resmi.",true,"Benar. Tuduhan berat butuh bukti, bukan sekadar kabar beredar."],
+["Kalau kabarnya memancing emosi, langsung bagikan supaya yang lain waspada.",false,"Justru jeda dulu. Kabar yang memancing emosi sering dibuat agar cepat menyebar."],
+["Pencarian gambar terbalik membantu menelusuri asal foto atau video.",true,"Benar. Cara ini membantu menemukan tanggal dan konteks asli."]
+];
+var qi=0,score=0,qz=document.getElementById("quiz");
+function show(){
+if(qi>=Q.length){
+var msg=score>=7?"Wasit andal! Kamu jeli membedakan hoaks dan fakta.":score>=5?"Lumayan! Pelajari lagi lima langkah di atas.":"Masih perlu latihan. Coba ulangi setelah membaca lagi.";
+qz.innerHTML='<div class="q-text">Skor akhirmu: '+score+' dari '+Q.length+'</div><p>'+msg+'</p><button class="btn" id="again">Main lagi</button>';
+document.getElementById("again").onclick=function(){qi=0;score=0;show()};return}
+qz.innerHTML='<div class="q-meta"><span>Soal '+(qi+1)+' dari '+Q.length+'</span><span>Skor: '+score+'</span></div><div class="q-text"></div><div class="ans"><button data-a="1">FAKTA</button><button data-a="0">HOAKS</button></div><div id="fb"></div>';
+qz.querySelector(".q-text").textContent=Q[qi][0];
+qz.querySelectorAll(".ans button").forEach(function(b){b.onclick=function(){answer(b)}});
+}
+function answer(b){
+var right=Q[qi][1],pick=b.dataset.a==="1",ok=pick===right;
+if(ok)score++;
+qz.querySelectorAll(".ans button").forEach(function(x){x.disabled=true;if((x.dataset.a==="1")===right)x.classList.add("ok")});
+if(!ok)b.classList.add("no");
+var fb=document.getElementById("fb");
+fb.textContent=(ok?"Tepat! ":"Kurang tepat. ")+Q[qi][2];
+var n=document.createElement("button");n.className="btn";n.style.marginTop="12px";n.textContent=qi==Q.length-1?"Lihat skor":"Soal berikutnya";
+n.onclick=function(){qi++;show()};fb.appendChild(document.createElement("br"));fb.appendChild(n);
+}
+show();
+document.getElementById("share").onclick=function(){
+var d={title:"Sport Hoax Booster",text:"Cek dulu sebelum bagikan kabar olahraga!",url:location.href};
+if(navigator.share){navigator.share(d).catch(function(){})}
+else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){document.getElementById("share").textContent="Tautan disalin"}).catch(function(){})}
+};
+</script>
+</body>
+</html>
